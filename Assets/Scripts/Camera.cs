@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.Rendering;
 
-public class Camera : MonoBehaviour
+public class PlayerCamera : MonoBehaviour
 {
     
         public Transform jogador; 
