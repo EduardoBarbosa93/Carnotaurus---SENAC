@@ -17,14 +17,36 @@ public class Movimento : MonoBehaviour
     [Header("Deslizamento")]
 
     public float Alturay = 0.5f;
+    [Header("Tempo")]
+    private float velocidadeOriginal;
+    private float tempoRestante;
+    private bool efeitoAtivo = false;
+
 
     private void Start()
     {
         controller = GetComponent<CharacterController>();
+        velocidadeOriginal = velocidadeConstante;
     }
+    public void AtivarVelocidade(float novaVelocidade, float duracao)
+    {
+        velocidadeConstante = novaVelocidade;
+        tempoRestante = duracao;
+        efeitoAtivo = true;
+    }
+
 
     private void Update()
     {
+        if (efeitoAtivo)
+        {
+            tempoRestante -= Time.deltaTime;
+            if (tempoRestante <= 0)
+            {
+               velocidadeConstante  = velocidadeOriginal;
+                efeitoAtivo = false;
+            }
+        }
         float frente = velocidadeConstante;
         float lado = Input.GetAxis("Horizontal") * velocidadeLado;
 
