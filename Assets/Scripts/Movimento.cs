@@ -65,7 +65,7 @@ public class Movimento : MonoBehaviour
 
         velocidadeY += gravidade * Time.deltaTime;
 
-        Vector3 movimento = new Vector3(lado,velocidadeY,frente);
+        Vector3 movimento = transform.right * lado + transform.forward * frente + transform.up * velocidadeY;
 
         controller.Move(movimento * Time.deltaTime);
     }

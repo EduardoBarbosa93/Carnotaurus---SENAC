@@ -1,7 +1,7 @@
 using JetBrains.Annotations;
 using UnityEngine;
 
-public class Porta : MonoBehaviour
+public class Teleporte : MonoBehaviour
 {
     public Transform destino;
     public Vector3 PosicaoDoJogador = new Vector3(90, 0, 0);
