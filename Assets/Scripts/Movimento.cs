@@ -1,33 +1,65 @@
+using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
 
-public class Movimento : MonoBehaviour
+public class Jogador : MonoBehaviour
 {
-    [Header("movimento")]
-    public float velocidadeConstante = 5f;
+    [Header("Movimento")]
+    public float velocidadeConstante = 20f;
     public float velocidadeLado = 5f;
-    public float deslizamento = 0.1f;
-    public CharacterController controller;
 
     [Header("Pulo")]
     public float forcaPulo = 5f;
     public float gravidade = -9.81f;
     private float velocidadeY;
 
-    [Header("Deslizamento")]
+    [Header("Efeitos")]
+    private float velocidadeOriginal;
+    private float tempoRestante;
+    private bool efeitoAtivo = false;
 
-    public float Alturay = 0.5f;
+    [Header("Componentes")]
+    public CharacterController controller;
+    private Animator animator;
 
     private void Start()
     {
         controller = GetComponent<CharacterController>();
+        animator = GetComponent<Animator>();
+
+        velocidadeOriginal = velocidadeConstante;
     }
 
+
+    public void AtivarVelocidade(float novaVelocidade, float duracao)
+    {
+        velocidadeConstante = novaVelocidade;
+        tempoRestante = duracao;
+        efeitoAtivo = true;
+    }
+    
+    public void machucar()
+    {
+        animator.SetTrigger("Obstaculo");
+        AtivarVelocidade(2f, 3f);
+    }
     private void Update()
     {
+        if (efeitoAtivo)
+        {
+            tempoRestante -= Time.deltaTime;
+
+            if (tempoRestante <= 0)
+            {
+                velocidadeConstante = velocidadeOriginal;
+                efeitoAtivo = false;
+            }
+        }
+
         float frente = velocidadeConstante;
         float lado = Input.GetAxis("Horizontal") * velocidadeLado;
 
+        // Pulo
         if (controller.isGrounded)
         {
             if (velocidadeY < 0)
@@ -38,12 +70,17 @@ public class Movimento : MonoBehaviour
             if (Input.GetKeyDown(KeyCode.Space))
             {
                 velocidadeY = forcaPulo;
+                animator.SetTrigger("Pulo");
             }
         }
 
+        
         velocidadeY += gravidade * Time.deltaTime;
 
-        Vector3 movimento = new Vector3(lado,velocidadeY,frente);
+        Vector3 movimento =
+            transform.right * lado +
+            transform.forward * frente +
+            transform.up * velocidadeY;
 
         controller.Move(movimento * Time.deltaTime);
     }
