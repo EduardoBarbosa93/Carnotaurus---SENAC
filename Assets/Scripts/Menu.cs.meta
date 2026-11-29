@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 6d7b2ee9c2701c14ea0f4b62964909ab
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - jogador: {fileID: 919132149155446097, guid: b48ea22bc79ddbd4f8cd94a6c56f4528, type: 3}
+  - painelOpcoes: {instanceID: 0}
+  - musicaMenu: {instanceID: 0}
+  - musicaGameplay: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

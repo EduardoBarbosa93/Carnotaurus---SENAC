@@ -1522,6 +1522,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Idle
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: b48ea22bc79ddbd4f8cd94a6c56f4528, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5866666021909216657, guid: b48ea22bc79ddbd4f8cd94a6c56f4528, type: 3}
       propertyPath: m_Enabled
       value: 0
@@ -1924,10 +1928,10 @@ SceneRoots:
   - {fileID: 832575519}
   - {fileID: 171321156}
   - {fileID: 757196906}
-  - {fileID: 1713584254}
   - {fileID: 2093372749}
   - {fileID: 866077190}
   - {fileID: 321159533}
   - {fileID: 1402461570}
   - {fileID: 58286085}
   - {fileID: 1924391069}
+  - {fileID: 1713584254}
