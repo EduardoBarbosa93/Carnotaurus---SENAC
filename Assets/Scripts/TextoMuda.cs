@@ -8,9 +8,11 @@ public class TextoMuda : MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
 
     public Color corInicial = Color.gray;
     public Color corFinal = Color.white;
+    public AudioSource audioSource;
    public void OnPointerEnter(PointerEventData eventData)
     {
         Texto.color = corFinal;
+        audioSource.Play();
     }
     public void OnPointerExit(PointerEventData eventData)
     {
