@@ -8,6 +8,7 @@ public class Menu : MonoBehaviour
     [Header("Jogar")]
     [SerializeField] private Vector3 coordenadaInicial;
     [SerializeField] private GameObject jogador;
+    [SerializeField] public bool jogar = false;
 
     [Header("Opções")]
     [SerializeField] public GameObject painelOpcoes;
@@ -15,7 +16,6 @@ public class Menu : MonoBehaviour
     
     [Header("Musica")]
     [SerializeField] private AudioSource musicaMenu;
-    [SerializeField] private AudioSource musicaGameplay;
 
     [Header("Botões")]
 
@@ -23,7 +23,6 @@ public class Menu : MonoBehaviour
     private Button Opcoes;
     private Button SairOpcoes;
     private Button Sair;
- 
 
     private void Start()
     {
@@ -37,7 +36,7 @@ public class Menu : MonoBehaviour
         jogador.transform.position = coordenadaInicial;
         jogador.SetActive(false);
         musicaMenu.Stop();
-        musicaGameplay.Play();
+        jogar = true;
 
     }
     public void AbrirOpcoes()
