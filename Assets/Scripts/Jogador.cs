@@ -21,6 +21,9 @@ public class Jogador : MonoBehaviour
     [Header("Componentes")]
     public CharacterController controller;
     private Animator animator;
+    public bool pausado = false;
+    public AudioSource musica;
+    public GameObject MenuPause;
 
     private void Start()
     {
@@ -73,6 +76,17 @@ public class Jogador : MonoBehaviour
                 animator.SetTrigger("Pulo");
             }
         }
+        if (Input.GetKeyDown(KeyCode.Escape))
+        {
+            if (pausado)
+            {
+                Continuar();
+            }
+            else
+            {
+                Pausar();
+            }
+        }
 
         
         velocidadeY += gravidade * Time.deltaTime;
@@ -84,4 +98,21 @@ public class Jogador : MonoBehaviour
 
         controller.Move(movimento * Time.deltaTime);
     }
+
+    public void Continuar()
+    {
+        Time.timeScale = 1f;
+        pausado = false;
+        musica.UnPause();
+        MenuPause.SetActive(false);
+    }
+
+    public void Pausar()
+    {
+        Time.timeScale = 0f;
+        pausado = true;
+        musica.Pause();
+        MenuPause.SetActive(true);
+    }
+
 }
