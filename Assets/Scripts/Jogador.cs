@@ -8,6 +8,11 @@ public class Jogador : MonoBehaviour
     public float velocidadeConstante = 20f;
     public float velocidadeLado = 5f;
 
+    [Header("Deslizar")]
+    private float alturaoriginal;
+    private Vector3 CentroOriginal;
+    public bool EstaDeslizando = false;
+
     [Header("Pulo")]
     public float forcaPulo = 5f;
     public float gravidade = -9.81f;
@@ -21,6 +26,7 @@ public class Jogador : MonoBehaviour
     [Header("Componentes")]
     public CharacterController controller;
     private Animator animator;
+    [SerializeField] private CharacterController playerCollider;
     public bool pausado = false;
     public AudioSource musica;
     public GameObject MenuPause;
@@ -31,6 +37,8 @@ public class Jogador : MonoBehaviour
         animator = GetComponent<Animator>();
 
         velocidadeOriginal = velocidadeConstante;
+        alturaoriginal = playerCollider.height;
+        CentroOriginal = playerCollider.center;
     }
 
 
@@ -75,6 +83,10 @@ public class Jogador : MonoBehaviour
                 velocidadeY = forcaPulo;
                 animator.SetTrigger("Pulo");
             }
+            if (Input.GetKeyDown(KeyCode.LeftShift))
+            {
+                Deslizada();
+            }
         }
         if (Input.GetKeyDown(KeyCode.Escape))
         {
@@ -113,6 +125,29 @@ public class Jogador : MonoBehaviour
         pausado = true;
         musica.Pause();
         MenuPause.SetActive(true);
+    }
+
+    void Deslizada()
+    {
+
+        playerCollider.height = alturaoriginal - 0.4f;
+        playerCollider.center = new Vector3(CentroOriginal.x,CentroOriginal.y - 0.2f, CentroOriginal.z );
+
+        if (EstaDeslizando)
+        {
+            return;
+        }
+        EstaDeslizando = true;
+        animator.SetTrigger("Deslizada");
+
+        Invoke(nameof(FimDeslizada), 1f);
+    }
+
+    void FimDeslizada()
+    {
+        EstaDeslizando = false;
+        playerCollider.height = alturaoriginal;
+        playerCollider.center = CentroOriginal;
     }
 
 }
