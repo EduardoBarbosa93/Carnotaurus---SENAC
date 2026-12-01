@@ -24,15 +24,18 @@ public class Menu : MonoBehaviour
     private Button SairOpcoes;
     private Button Sair;
 
+    private Coletavel_Pontos pontos;
+
     private void Start()
     {
-
+        pontos = FindAnyObjectByType<Coletavel_Pontos>();
         AudioListener.volume = 0.5f;
     }
     public void Jogar()
 
     {
         SceneManager.LoadScene("polo");
+        Time.timeScale = 1f;
         jogador.transform.position = coordenadaInicial;
         jogador.SetActive(false);
         musicaMenu.Stop();

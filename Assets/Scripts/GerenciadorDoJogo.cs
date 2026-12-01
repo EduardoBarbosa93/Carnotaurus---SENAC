@@ -11,7 +11,11 @@ public class GerenciadorDoJogo : MonoBehaviour
     private int pontuacao = 0;
     public GameObject painelOpcoesMenu;
 
+    private Morte gameover;
+
     private Button SairMenu;
+    private Button simGameOver;
+    private Button naoGameOver;
 
     void Awake()
     {
@@ -45,5 +49,18 @@ public class GerenciadorDoJogo : MonoBehaviour
     public void SairOpcoes()
     {
         painelOpcoesMenu.SetActive(false);
+    }
+
+    public void Recomeçar()
+    {
+        SceneManager.LoadScene("Polo");
+        gameover.gameover = false;
+        Time.timeScale = 1f;
+
+    }
+    public void SairDoJogo()
+    {
+        SceneManager.LoadScene("MenuPrincipal");
+        gameover.gameover = false;
     }
 }

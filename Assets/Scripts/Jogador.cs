@@ -30,11 +30,15 @@ public class Jogador : MonoBehaviour
     public bool pausado = false;
     public AudioSource musica;
     public GameObject MenuPause;
+    public GameObject TelaMorte;
+    private Morte morte;
+    
 
     private void Start()
     {
         controller = GetComponent<CharacterController>();
         animator = GetComponent<Animator>();
+        morte = FindAnyObjectByType<Morte>();
 
         velocidadeOriginal = velocidadeConstante;
         alturaoriginal = playerCollider.height;
@@ -109,6 +113,16 @@ public class Jogador : MonoBehaviour
             transform.up * velocidadeY;
 
         controller.Move(movimento * Time.deltaTime);
+
+        if (morte.gameover)
+        {
+            GameOver();
+        }
+        else
+        {
+            TelaMorte.SetActive(false);
+        }
+
     }
 
     public void Continuar()
@@ -125,6 +139,12 @@ public class Jogador : MonoBehaviour
         pausado = true;
         musica.Pause();
         MenuPause.SetActive(true);
+    }
+
+    public void GameOver()
+    {
+        Time.timeScale = 0f;
+        TelaMorte.SetActive(true);
     }
 
     void Deslizada()
