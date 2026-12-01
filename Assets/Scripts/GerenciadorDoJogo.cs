@@ -53,9 +53,11 @@ public class GerenciadorDoJogo : MonoBehaviour
 
     public void Recomeçar()
     {
+        
         SceneManager.LoadScene("Polo");
-        gameover.gameover = false;
         Time.timeScale = 1f;
+        gameover.gameover = false;
+       
 
     }
     public void SairDoJogo()

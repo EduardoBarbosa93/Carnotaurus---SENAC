@@ -39,6 +39,7 @@ public class Jogador : MonoBehaviour
         controller = GetComponent<CharacterController>();
         animator = GetComponent<Animator>();
         morte = FindAnyObjectByType<Morte>();
+        Debug.Log(morte);
 
         velocidadeOriginal = velocidadeConstante;
         alturaoriginal = playerCollider.height;
