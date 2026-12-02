@@ -19,6 +19,7 @@ public class Perseguição : MonoBehaviour
         if (jogador == null)
             return;
         Vector3 jogadorpos = jogador.position - jogador.forward * distanciaJogador;
+        jogadorpos.y = 0;
         transform.position = Vector3.Lerp(transform.position, jogadorpos, velocidade * Time.deltaTime);
     }
 

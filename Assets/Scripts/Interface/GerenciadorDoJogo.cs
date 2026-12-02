@@ -25,6 +25,7 @@ public class GerenciadorDoJogo : MonoBehaviour
     void Start()
     {
         AtualizarTexto();
+        Time.timeScale = 1f;
     }
     public void AdicionarPontos(int quantidade)
     {
@@ -53,16 +54,19 @@ public class GerenciadorDoJogo : MonoBehaviour
 
     public void Recomeçar()
     {
-        
-        SceneManager.LoadScene("Polo");
-        Time.timeScale = 1f;
+      
+        SceneManager.LoadScene("polo");
         gameover.gameover = false;
+        Time.timeScale = 1f;
+        
        
 
     }
     public void SairDoJogo()
     {
+       
         SceneManager.LoadScene("MenuPrincipal");
         gameover.gameover = false;
+        Debug.Log("game over: " + gameover.gameover);
     }
 }

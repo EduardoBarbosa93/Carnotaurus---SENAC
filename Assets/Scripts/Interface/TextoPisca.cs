@@ -5,17 +5,26 @@ using UnityEngine;
 public class TextoPisca : MonoBehaviour
 {
   
-   public TMP_Text texto;
+   TextMeshProUGUI texto;
     void Start()
     {
         StartCoroutine(PiscarTexto());
+        texto = GetComponent<TextMeshProUGUI>();
     }
 
     IEnumerator PiscarTexto()
     {
         while (true)
         {
-            texto.enabled = !texto.enabled;
+            Color cor = texto.color;
+            cor.a = 0;
+            texto.color = cor;
+
+            yield return new WaitForSeconds(0.5f);
+
+            cor.a = 1;
+            texto.color = cor;
+
             yield return new WaitForSeconds(0.5f);
         }
     }

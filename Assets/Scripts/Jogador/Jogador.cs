@@ -144,6 +144,7 @@ public class Jogador : MonoBehaviour
 
     public void GameOver()
     {
+        Debug.Log("Game overrrrr");
         Time.timeScale = 0f;
         TelaMorte.SetActive(true);
     }
